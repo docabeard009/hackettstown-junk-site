@@ -1,0 +1,13 @@
+name: Deploy to Netlify
+# Netlify's GitHub app isn't receiving push events for this repo,
+# so trigger a production build via the Netlify build hook on every push to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify build hook
+        run: curl -fsS -X POST -d '{}' "https://api.netlify.com/build_hooks/6b17719cc8becd19605054c9"
